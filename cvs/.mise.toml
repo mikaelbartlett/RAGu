@@ -1,0 +1,22 @@
+[tools]
+python = "/opt/homebrew/bin/python3"
+
+[env]
+MISE_PYTHON_VENV = ".venv"
+
+
+[tasks.install-deps]
+description = "Install Python dependencies into the managed virtualenv"
+run = "python -m pip install -e ."
+
+[tasks.cv-prompts]
+description = "Run the CV prompt generator (dry-run by default)"
+run = "python -m scripts.cli.cv_prompts"
+
+[tasks.headshot]
+description = "Run the headshot prompt + image generator (dry-run by default)"
+run = "python -m scripts.cli.headshot"
+
+[tasks.render-cvs]
+description = "Generate CV PDFs using templates and WeasyPrint"
+run = "python -m scripts.cli.render_cvs"

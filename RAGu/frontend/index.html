@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="css/pico.grey.min.css">
+    <style>
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        min-height: 100vh;
+      }
+
+      main {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+
+      section[aria-label="Chat log"] {
+        flex: 1;
+        display: flex;
+        min-height: 0;
+      }
+
+      .chat-log {
+        flex: 1;
+        overflow-y: auto;
+        min-height: 0;
+      }
+
+      footer {
+        position: sticky;
+        bottom: 0;
+        background: inherit;
+        padding-top: var(--spacing);
+      }
+
+      .footer-note {
+        text-align: center;
+      }
+
+      details.sources[hidden] {
+        display: none;
+      }
+    </style>
+
+    <title>RAGu · CV Chat</title>
+      <script src="js/config.js"></script>
+  </head>
+  <body>
+    <header class="hero">
+      <article>
+        <h1>RAGu</h1>
+        <p>Résumé Analyst's Grounded Utility</p>
+      </article>
+    </header>
+
+    <main class="container">
+      <section aria-live="polite" aria-label="Chat log">
+        <div id="chat-log" class="chat-log" data-state="empty">
+          <article class="user" hidden>
+            <header>User</header>
+            <div class="message"></div>
+          </article>
+          <article class="assistant" hidden>
+            <header>RAGu</header>
+            <div class="message"></div>
+            <details class="sources" hidden>
+              <summary>Sources</summary>
+              <ul></ul>
+            </details>
+          </article>
+          <article class="empty-state">
+            <header>Ready when you are</header>
+            <p>
+              Start the conversation by asking something like
+              <em>“Who has led data platform transformations?”</em>
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container">
+      <form id="chat-form" role="search" aria-label="Ask a question">
+        <fieldset role="group">
+          <input
+            id="question"
+            name="question"
+            type="text"
+            placeholder="Ask about candidates, skills, or experience…"
+            autocomplete="off"
+            required
+          />
+          <input type="submit" value="Ask" id="send-button" />
+        </fieldset>
+      </form>
+      <p class="footer-note">Responses are grounded in the résumé collection and cite the contributing CVs.</p>
+    </footer>
+
+    <script type="module" src="js/chat.js"></script>
+  </body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ profile.full_name }} - CV</title>
+  <style>
+    @page { size: A4; margin: 0.9cm 0.9cm; }
+    :root {
+      --accent: #1d4ed8;
+      --text: #1f2933;
+      --muted: #52606d;
+      --bg-chip: #eef2ff;
+      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+    }
+    body { color: var(--text); font-size: 9.6px; line-height: 1.3; margin: 0; }
+    h1 { font-size: 20px; margin: 0 0 0.08rem; color: var(--accent); letter-spacing: 0.045rem; }
+    h2 { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.085rem; margin: 0.6rem 0 0.2rem; }
+    .header { display: flex; align-items: center; gap: 0.8rem; }
+    .header img { width: 70px; height: 70px; object-fit: cover; border-radius: 50%; border: 2px solid var(--accent); }
+    .contact { color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 8.6px; margin-top: 0.2rem; }
+    .grid { display: grid; grid-template-columns: 58% 42%; gap: 0.6rem; margin-top: 0.6rem; }
+    .experience-item { margin-bottom: 0.4rem; page-break-inside: avoid; }
+    .experience-item h3 { margin: 0; font-size: 10.2px; }
+    .meta { color: var(--muted); font-size: 8.3px; margin: 0.05rem 0 0.18rem; }
+    ul { padding-left: 0.75rem; margin: 0.04rem 0 0.22rem; }
+    li { margin-bottom: 0.14rem; }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 0.15rem; }
+    .chip { background: var(--bg-chip); color: var(--accent); padding: 0.12rem 0.34rem; border-radius: 999px; font-size: 7.9px; text-transform: uppercase; letter-spacing: 0.03rem; }
+    .card { background: #f8fafc; padding: 0.4rem 0.55rem; border-radius: 7px; margin-bottom: 0.38rem; }
+  </style>
+</head>
+<body>
+  <section class="header">
+    {% if headshot_path %}
+      <img src="{{ headshot_path }}" alt="Headshot of {{ profile.full_name }}" />
+    {% endif %}
+    <div>
+      <h1>{{ profile.full_name }}</h1>
+      <div>{{ profile.headline }}</div>
+      <div class="contact">
+        {% if profile.location %}
+          <span>{{ profile.location.city }}, {{ profile.location.country }}</span>
+        {% endif %}
+        {% if profile.contact.email %}
+          <span>{{ profile.contact.email }}</span>
+        {% endif %}
+        {% if profile.contact.phone %}
+          <span>{{ profile.contact.phone }}</span>
+        {% endif %}
+        {% if profile.contact.linkedin %}
+          <span>{{ profile.contact.linkedin }}</span>
+        {% endif %}
+        {% if profile.contact.website %}
+          <span>{{ profile.contact.website }}</span>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div>
+      <h2>Profile</h2>
+      <p>{{ summary }}</p>
+
+      {% if volunteer %}
+        <h2>Volunteer</h2>
+        {% for item in volunteer %}
+          <div class="card">
+            <strong>{{ item.role }}</strong>
+            <div>{{ item.organization }}</div>
+            <div class="meta">{{ format_range(item.start_date, item.end_date) }}</div>
+            {% if item.achievements %}
+              <ul>
+                {% for achievement in item.achievements %}
+                  <li>{{ achievement }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      <h2>Experience</h2>
+
+      {% for role in experience %}
+        <div class="experience-item">
+          <h3>{{ role.role }} · {{ role.company }}</h3>
+          <div class="meta">
+            {{ format_range(role.start_date, role.end_date) }}
+            {% if role.location %} · {{ role.location }}{% endif %}
+            {% if role.work_mode %} · {{ role.work_mode }}{% endif %}
+          </div>
+          {% if role.achievements %}
+            <ul>
+              {% for achievement in role.achievements %}
+                <li>{{ achievement }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+          {% if role.technologies %}
+            <div class="chip-group">
+              {% for tech in role.technologies %}
+                <span class="chip">{{ tech }}</span>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      {% if projects %}
+        <h2>Projects</h2>
+        {% for project in projects %}
+          <div class="card">
+            <strong>{{ project.name }}</strong>
+            <div class="meta">{{ project.impact }}</div>
+            <p>{{ project.description }}</p>
+            {% if project.skills %}
+              <div class="chip-group">
+                {% for skill in project.skills %}
+                  <span class="chip">{{ skill }}</span>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    <div>
+      <h2>Education</h2>
+      {% for edu in education %}
+        <div class="card">
+          <strong>{{ edu.degree }}{% if edu.field %}, {{ edu.field }}{% endif %}</strong>
+          <div>{{ edu.institution }}</div>
+          <div class="meta">
+            {{ edu.graduation_year }}{% if edu.location %} · {{ edu.location }}{% endif %}
+          </div>
+          {% if edu.notes %}
+            <div>{{ edu.notes }}</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      {% if certifications %}
+        <h2>Certifications</h2>
+        <div class="card">
+          <ul>
+            {% for cert in certifications %}
+              <li>{{ cert.name }} — {{ cert.issuer }} ({{ cert.year }})</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      {% if skills %}
+        <h2>Skills</h2>
+        {% for section, values in skills.items() if values %}
+          <div class="card">
+            <strong>{{ section|title }}</strong>
+            <div class="chip-group">
+              {% for value in values %}
+                <span class="chip">{{ value }}</span>
+              {% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      {% if languages %}
+        <h2>Languages</h2>
+        <div class="card">
+          <ul>
+            {% for lang in languages %}
+              <li>{{ lang.language if lang.language else lang }}{% if lang.fluency %} — {{ lang.fluency }}{% endif %}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+
+      {% if interests %}
+        <h2>Interests</h2>
+        <div class="chip-group">
+          {% for interest in interests %}
+            <span class="chip">{{ interest }}</span>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </section>
+</body>
+</html>

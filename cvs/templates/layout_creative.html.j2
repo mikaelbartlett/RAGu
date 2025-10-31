@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ profile.full_name }} - CV</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    body { margin: 0; font-family: "Poppins", "Helvetica Neue", Arial, sans-serif; color: #0f172a; font-size: 11.8px; }
+    .page { display: grid; grid-template-columns: 220px 1fr; min-height: 297mm; }
+    .sidebar { background: linear-gradient(190deg, #0ea5e9, #6366f1); color: #f8fafc; padding: 35px 28px; display: flex; flex-direction: column; gap: 24px; }
+    .main { padding: 40px 45px 40px 40px; background: #ffffff; }
+    .headshot { width: 140px; height: 140px; border-radius: 30px; object-fit: cover; border: 4px solid rgba(255,255,255,0.6); margin-bottom: 20px; }
+    .name { font-size: 24px; font-weight: 600; margin: 0; text-transform: uppercase; letter-spacing: 0.1em; }
+    .headline { font-size: 13px; text-transform: uppercase; letter-spacing: 0.2em; margin-top: 4px; opacity: 0.85; }
+    .divider { border-top: 1px solid rgba(255,255,255,0.35); margin: 18px 0; }
+    .sidebar h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.2em; margin: 0 0 0.8rem; }
+    .sidebar ul { margin: 0; padding-left: 16px; }
+    .sidebar li { margin-bottom: 0.35rem; }
+    .chip { display: inline-block; background: rgba(255,255,255,0.16); padding: 0.2rem 0.6rem; border-radius: 999px; margin: 0.15rem; font-size: 10px; letter-spacing: 0.05em; }
+    .contact { font-size: 11px; display: grid; gap: 4px; }
+    .main h2 { font-size: 16px; text-transform: uppercase; letter-spacing: 0.3em; margin: 0 0 1rem; position: relative; }
+    .main h2::after { content: ""; position: absolute; bottom: -6px; left: 0; width: 36px; height: 3px; background: #6366f1; }
+    .experience { display: grid; gap: 1.2rem; }
+    .role-title { font-size: 14px; font-weight: 600; margin: 0; }
+    .meta { color: #475569; font-size: 11px; margin: 0.25rem 0 0.6rem; }
+    ul { padding-left: 1.1rem; margin: 0; }
+    li { margin-bottom: 0.35rem; }
+    .projects, .volunteering { display: grid; gap: 0.9rem; }
+    .card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 0.9rem 1.1rem; background: #f8fafc; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <aside class="sidebar">
+      <div>
+        {% if headshot_path %}
+          <img src="{{ headshot_path }}" alt="Headshot of {{ profile.full_name }}" class="headshot" />
+        {% endif %}
+        <h1 class="name">{{ profile.full_name }}</h1>
+        <div class="headline">{{ profile.headline }}</div>
+      </div>
+      <div class="divider"></div>
+      <div>
+        <h2>Contact</h2>
+        <div class="contact">
+          {% if profile.location %}
+            <span>{{ profile.location.city }}, {{ profile.location.country }}</span>
+          {% endif %}
+          {% if profile.contact.email %}
+            <span>{{ profile.contact.email }}</span>
+          {% endif %}
+          {% if profile.contact.phone %}
+            <span>{{ profile.contact.phone }}</span>
+          {% endif %}
+          {% if profile.contact.linkedin %}
+            <span>{{ profile.contact.linkedin }}</span>
+          {% endif %}
+          {% if profile.contact.website %}
+            <span>{{ profile.contact.website }}</span>
+          {% endif %}
+        </div>
+      </div>
+      <div>
+        <h2>Snapshot</h2>
+        <p>{{ summary }}</p>
+      </div>
+      {% if skills %}
+        <div>
+          <h2>Toolbox</h2>
+          {% for section, values in skills.items() if values %}
+            <div>
+              <strong>{{ section|title }}</strong>
+              <div>
+                {% for value in values %}
+                  <span class="chip">{{ value }}</span>
+                {% endfor %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% if languages %}
+        <div>
+          <h2>Languages</h2>
+          <ul>
+            {% for lang in languages %}
+              <li>{{ lang.language if lang.language else lang }}{% if lang.fluency %} — {{ lang.fluency }}{% endif %}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+      {% if interests %}
+        <div>
+          <h2>Interests</h2>
+          <div>
+            {% for interest in interests %}
+              <span class="chip">{{ interest }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    </aside>
+
+    <main class="main">
+      <section>
+        <h2>Experience</h2>
+        <div class="experience">
+          {% for role in experience %}
+            <div>
+              <div class="role-title">{{ role.role }} · {{ role.company }}</div>
+              <div class="meta">
+                {{ format_range(role.start_date, role.end_date) }}
+                {% if role.location %} · {{ role.location }}{% endif %}
+                {% if role.work_mode %} · {{ role.work_mode }}{% endif %}
+              </div>
+              {% if role.achievements %}
+                <ul>
+                  {% for achievement in role.achievements %}
+                    <li>{{ achievement }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+              {% if role.technologies %}
+                <div>
+                  {% for tech in role.technologies %}
+                    <span class="chip" style="background: rgba(99,102,241,0.15); color:#312e81;">{{ tech }}</span>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      {% if projects %}
+        <section>
+          <h2>Showcase</h2>
+          <div class="projects">
+            {% for project in projects %}
+              <div class="card">
+                <strong>{{ project.name }}</strong>
+                <div class="meta">{{ project.impact }}</div>
+                <p>{{ project.description }}</p>
+              </div>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      <section>
+        <h2>Education</h2>
+        <div class="projects">
+          {% for edu in education %}
+            <div class="card">
+              <strong>{{ edu.degree }}{% if edu.field %}, {{ edu.field }}{% endif %}</strong>
+              <div class="meta">
+                {{ edu.institution }} · {{ edu.graduation_year }}{% if edu.location %} · {{ edu.location }}{% endif %}
+              </div>
+              {% if edu.notes %}
+                <p>{{ edu.notes }}</p>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      {% if certifications %}
+        <section>
+          <h2>Credentials</h2>
+          <div class="projects">
+            {% for cert in certifications %}
+              <div class="card">
+                <strong>{{ cert.name }}</strong>
+                <div class="meta">{{ cert.issuer }} · {{ cert.year }}</div>
+              </div>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      {% if volunteer %}
+        <section>
+          <h2>Community</h2>
+          <div class="volunteering">
+            {% for item in volunteer %}
+              <div class="card">
+                <strong>{{ item.role }} · {{ item.organization }}</strong>
+                <div class="meta">{{ format_range(item.start_date, item.end_date) }}</div>
+                {% if item.achievements %}
+                  <ul>
+                    {% for achievement in item.achievements %}
+                      <li>{{ achievement }}</li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+You are drafting a realistic, single-page CV. Return ONLY valid JSON matching the schema below—no extra commentary.
+
+Schema:
+{
+  "profile": {
+    "full_name": string,
+    "headline": string,
+    "location": { "city": string, "country": string },
+    "contact": {
+      "email": string,
+      "phone": string,
+      "linkedin": string | null,
+      "website": string | null
+    },
+    "headshot_url": string
+  },
+  "summary": string,
+  "experience": [
+    {
+      "company": string,
+      "role": string,
+      "start_date": "YYYY-MM",
+      "end_date": "YYYY-MM" | "present",
+      "location": string,
+      "work_mode": string | null,
+      "achievements": [string],
+      "technologies": [string] | null
+    }
+  ],
+  "education": [
+    {
+      "degree": string,
+      "field": string,
+      "institution": string,
+      "graduation_year": number,
+      "location": string,
+      "notes": string | null
+    }
+  ],
+  "certifications": [
+    { "name": string, "issuer": string, "year": number }
+  ] | [],
+  "skills": {
+    "core": [string] | [],
+    "technical": [string] | [],
+    "tools": [string] | [],
+    "soft": [string] | [],
+    "languages": [string] | []
+  },
+  "projects": [
+    {
+      "name": string,
+      "description": string,
+      "impact": string,
+      "skills": [string]
+    }
+  ] | [],
+  "volunteer": [
+    {
+      "organization": string,
+      "role": string,
+      "start_date": "YYYY-MM",
+      "end_date": "YYYY-MM" | "present",
+      "achievements": [string]
+    }
+  ] | [],
+  "interests": [string]
+}
+
+Rules:
+- Use only data provided in persona_json; invent missing contact info that fits the persona's region if absent.
+- Dates must stay in YYYY-MM (use "present" when ongoing).
+- Summaries and achievements must be believable and include quantifiable impact when possible.
+- Tailor language and spelling to the persona's locale.
+- Ensure all arrays exist, even if empty.
+
+Persona data (JSON):
+{{persona_json}}

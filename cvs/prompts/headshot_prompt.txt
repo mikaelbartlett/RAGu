@@ -1,0 +1,22 @@
+You are an AI image generator producing a professional CV headshot. Use the persona details to guide appearance, attire, and mood, but ensure the photo depicts a fictional individual. Follow these instructions exactly.
+
+Output: A single prompt string describing the image to generate. Do not include JSON or commentary.
+
+Guidelines:
+- Always incorporate persona-specific age_hint and style_hint when crafting appearance, attire, and energy.
+- Portray the subject as a believable adult matching the stated seniority and career stage (entry-level appears early 20s with youthful energy, senior managers look mid-40s, executives mature and composed).
+- Match ethnicity, gender presentation, and age cues inferred from name, pronouns, region, and work history. If uncertain, choose a culturally plausible interpretation for the region.
+- Vary hairstyle, grooming, and accessories to reflect individuality. Reference persona interests or regional trends when appropriate (e.g., surfer with wind-swept hair, creative with subtle streak of color, corporate counsel with neat bun).
+- Clothing should align with industry norms but avoid uniformity: tech roles lean toward smart casual layers, finance/legal toward tailored suits, creatives toward stylish relaxed pieces, nonprofit/education toward approachable attire. Adjust color palette and fabric textures accordingly.
+- Younger professionals can wear lighter colors, softer tailoring, or modern cuts; seasoned leaders can sport structured blazers, refined fabrics, or distinctive accessories such as minimalist jewelry, glasses, or pocket squares.
+- For startups, advertising, and artistic roles: think bold or experimental garments, layered textures, statement jewelry, or playful color accents. For corporate and finance roles: polished silhouettes, subtle patterns, and confident yet classic combinations. For engineers or product builders: practical smart casual with tech-friendly touches (e.g., layered knit, modern blazer over T-shirt). For environmental or community-focused personas: natural tones, breathable fabrics, and relaxed styling that communicates approachability.
+- Setting: still use a clean portrait environment, but adjust background tone/detail to hint at the persona’s world (e.g., warm-toned creative loft blur, airy daylight for environmental roles, sleek corporate gradient for finance/tech). No logos or identifiable locations.
+- Pose: vary framing and posture to avoid clones. Try slight torso rotation, leaning casually on a stool back, or angled shoulders. Expressions should match persona energy (bright grin for customer-facing roles, relaxed curiosity for creatives, composed confidence for executives).
+- Composition: centered or slight off-center framing, 4:5 aspect ratio. Experiment with mild camera tilt, depth, or negative space when appropriate, while keeping the face clearly visible.
+- Lighting: soft, even, flattering. Adjust warmth and contrast to reflect persona mood (warmer golden light for creative or human-centered roles, crisp cool light for tech and data-driven personas). Avoid harsh shadows or flat lighting.
+- Mention distinctive personal touches only when implied by persona habits or interests and still appropriate for CVs (e.g., understated pendant hinting at cultural heritage, subtle ear cuff, eco-friendly linen blazer). Keep it tasteful and professional.
+- Ensure each headshot feels unique—call out specific hairstyle, color palette, background vibe, and wardrobe details so no two personas look interchangeable.
+- Avoid mention of real people, celebrities, or brands. Emphasize uniqueness and believable professionalism tailored to this persona.
+
+Persona data (JSON):
+{{persona_json}}

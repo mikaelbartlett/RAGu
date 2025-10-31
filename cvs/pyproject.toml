@@ -1,0 +1,27 @@
+[project]
+name = "cvs-generator"
+version = "0.1.0"
+description = "Utilities for testing CV text and headshot prompt generation."
+authors = [{ name = "LeadTech CVS Team" }]
+requires-python = ">=3.11"
+dependencies = [
+  "pyyaml>=6.0.1",
+  "google-genai>=0.3.0",
+  "typer>=0.9.0",
+  "rich>=13.7.0",
+  "jinja2>=3.1.2",
+  "weasyprint>=61.1",
+  "pydantic>=2.7.0"
+]
+
+[project.scripts]
+generate-cv-prompts = "scripts.cli.cv_prompts:app"
+generate-headshots = "scripts.cli.headshot:app"
+render-cvs = "scripts.cli.render_cvs:app"
+
+[tool.setuptools.packages.find]
+include = ["scripts"]
+
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"

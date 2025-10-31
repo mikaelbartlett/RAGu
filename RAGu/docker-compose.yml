@@ -1,0 +1,46 @@
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg18-trixie
+    environment:
+      POSTGRES_DB: ragdb
+      POSTGRES_USER: raguser
+      POSTGRES_PASSWORD: ragpass
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U raguser -d ragdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: .
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://raguser:ragpass@db:5432/ragdb}
+      CV_DIRECTORY: ${CV_DIRECTORY:-/app/data/cvs}
+    volumes:
+      - ./backend:/app/backend
+      - ./data/cvs:/app/data/cvs
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    volumes:
+      - ./frontend:/app
+    ports:
+      - "4173:4173"
+    environment:
+      API_URL: http://localhost:8000/chat
+    depends_on:
+      - api
+
+volumes:
+  postgres-data:
